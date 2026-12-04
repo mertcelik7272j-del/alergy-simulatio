@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şeffaf Etiket, Sağlıklı Gelecek | Gıda Mevzuatı & Kardiyovasküler Risk Platformu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #060b19;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #060b19; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+        /* Havalarda Uçuşan Animasyonlar */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-22px) rotate(4deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(18px) rotate(-5deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.25); }
+            50% { box-shadow: 0 0 40px rgba(56, 189, 248, 0.5); }
+        }
+        @keyframes scanLine {
+            0% { top: 0%; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+        }
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.88) translateY(16px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 7s ease-in-out infinite; }
+        .animate-glow { animation: pulseGlow 4s infinite; }
+        .animate-heartbeat { animation: heartbeat 1.6s infinite; }
+        .animate-shake { animation: shakeError 0.45s ease-in-out; }
+        .modal-pop { animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        .scanner-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #34d399, #38bdf8, transparent);
+            box-shadow: 0 0 15px #34d399;
+            animation: scanLine 3s linear infinite;
+        }
+
+        /* Cam Efekti (Glassmorphism) */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.38);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- Arka Plan Uçuşan Parçacıklar Canvas -->
+    <canvas id="bg-particles" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- Havalarda Uçuşan Dekoratif Rozetler (Hero & Arka Plan) -->
+    <div class="fixed top-24 left-6 hidden xl:flex items-center gap-2 px-3.5 py-2 rounded-2xl glass-card animate-float-slow z-10 pointer-events-none border-emerald-500/30">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span class="text-xs font-bold text-emerald-300">TGK No: 1247832</span>
+    </div>
+    <div class="fixed top-44 right-8 hidden xl:flex items-center gap-2 px-3.5 py-2 rounded-2xl glass-card animate-float-reverse z-10 pointer-events-none border-rose-500/30">
+        <span class="text-sm">⚠️</span>
+        <span class="text-xs font-bold text-rose-300">E250 Nitrit & E466 Riski</span>
+    </div>
+    <div class="fixed bottom-24 left-10 hidden xl:flex items-center gap-2 px-3.5 py-2 rounded-2xl glass-card animate-float-reverse z-10 pointer-events-none border-sky-500/30">
+        <span class="text-sm">🧬</span>
+        <span class="text-xs font-bold text-sky-300">90.000+ Kişilik 2026 Kohortu</span>
+    </div>
+
+    <!-- Üst Navigasyon Çubuğu -->
+    <nav class="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-sky-500 flex items-center justify-center shadow-lg shadow-emerald-950 group-hover:scale-105 transition">
+                    <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-white via-emerald-200 to-sky-300 bg-clip-text text-transparent">ŞEFFAF ETİKET</span>
+                    <span class="block text-[11px] text-slate-400 font-medium">Gıda Mevzuatı & Kardiyovasküler Farkındalık</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
+                <a href="#proje-amaci" class="hover:text-emerald-400 transition">Proje Amacı</a>
+                <a href="#video-sahne" class="hover:text-sky-400 transition">Belgesel & Simülasyon</a>
+                <a href="#mevzuat-analiz" class="hover:text-amber-400 transition">Mevzuat & 8 Katkı</a>
+                <a href="#bilgi-yarismasi" class="hover:text-rose-400 transition">3 Soruluk Test</a>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button onclick="openPopup('manifesto')" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition active:scale-95">
+                    📜 Proje Manifestosu
+                </button>
+                <a href="#bilgi-yarismasi" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-950/70 transition active:scale-95">
+                    🎯 Testi Çöz
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 1. HERO BÖLÜMÜ: ETKİLEYİCİ GİRİŞ & UÇUŞAN KARTLAR -->
+    <!-- ===================================================================== -->
+    <section class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Sol Metin Alanı -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>TGK Mevzuatı • AB Gıda Paketi • 2026 Klinik Kohortu</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+                    Gıda Etiketlerini Oku,
+                    <span class="block mt-1 bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
+                        Kalbini ve Geleceğini Koru!
+                    </span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    Ambalajların ön yüzündeki <strong>"%100 Doğal"</strong> veya <strong>"Ev Yapımı"</strong> gibi yanıltıcı pazarlama vaatlerinin ötesine geçin. Türk Gıda Kodeksi kurallarını, Avrupa Birliği izlenebilirlik ilkelerini ve 8 kritik katkı maddesinin bağırsak-damar eksenindeki etkilerini keşfedin.
+                </p>
+
+                <!-- Etkileşimli Buton Grubu -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                    <a href="#video-sahne" class="group px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-slate-950 font-extrabold text-sm shadow-xl shadow-emerald-950/60 transition transform hover:-translate-y-0.5 flex items-center gap-2.5">
+                        <span>🎬 Etkileşimli Videoyu İzle</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+                    <button onclick="openPopup('tuzHesap')" class="px-5 py-3.5 rounded-2xl glass-card hover:bg-slate-800/80 text-white font-bold text-sm transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <span>🧂 Sodyum → Tuz Hesaplayıcı</span>
+                    </button>
+                    <button onclick="openPopup('alerjen14')" class="px-5 py-3.5 rounded-2xl glass-card hover:bg-slate-800/80 text-amber-300 font-bold text-sm transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <span>🌾 14 Zorunlu Alerjen</span>
+                    </button>
+                </div>
+
+                <!-- İstatistik Mini Şeridi -->
+                <div class="grid grid-cols-3 gap-3 pt-4 max-w-xl mx-auto lg:mx-0">
+                    <div class="glass-card p-3.5 rounded-2xl text-center">
+                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">14</div>
+                        <div class="text-[11px] text-slate-400 font-medium">Zorunlu Alerjen</div>
+                    </div>
+                    <div class="glass-card p-3.5 rounded-2xl text-center">
+                        <div class="text-xl sm:text-2xl font-extrabold text-rose-400">8</div>
+                        <div class="text-[11px] text-slate-400 font-medium">Yüksek Riskli Katkı</div>
+                    </div>
+                    <div class="glass-card p-3.5 rounded-2xl text-center">
+                        <div class="text-xl sm:text-2xl font-extrabold text-sky-400">90.000+</div>
+                        <div class="text-[11px] text-slate-400 font-medium">8 Yıllık Klinik İzlem</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Uçuşan İnteraktif 3D Görünümlü Etiket Tarayıcı Kartı -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative mx-auto max-w-md animate-float-slow">
+                    <!-- Tarama Lazeri -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 border-2 border-sky-500/30 animate-glow relative overflow-hidden">
+                        <div class="scanner-bar"></div>
+
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold">CANLI ETİKET RÖNTGENİ</span>
+                            <span class="text-xs font-mono text-emerald-400">TGK & AB UYUM</span>
+                        </div>
+
+                        <!-- Simüle Edilmiş Ürün Etiketi -->
+                        <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="text-xs text-rose-400 font-bold line-through">"Ev Yapımı %100 Doğal Salam"</div>
+                                    <h3 class="text-base font-extrabold text-white mt-0.5">İşlenmiş Et Ürünü (Su Eklenmiştir)</h3>
+                                </div>
+                                <span class="px-2 py-1 rounded-md bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-extrabold">RİSKLİ</span>
+                            </div>
+
+                            <div class="text-xs text-slate-300 bg-slate-950/90 p-3 rounded-xl border border-slate-800 leading-relaxed">
+                                <strong class="text-slate-400">İçindekiler:</strong> Dana eti, Su (%12), <strong class="text-amber-300 underline">Soya Proteini</strong>, Kıvam Arttırıcı (<button onclick="openPopup('e466')" class="text-rose-400 font-extrabold underline hover:text-rose-300">E466</button>), Koruyucu (<button onclick="openPopup('e250')" class="text-rose-400 font-extrabold underline hover:text-rose-300">E250 Sodyum Nitrit</button>), <strong class="text-amber-300 underline">Hardal</strong>.
+                            </div>
+
+                            <!-- Biyolojik Etki Zinciri -->
+                            <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                                <button onclick="openPopup('e466')" class="p-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition">
+                                    <div class="text-sm">🦠</div>
+                                    <div class="text-[10px] font-bold text-amber-300 mt-0.5">Mukus İncelmesi</div>
+                                </button>
+                                <button onclick="openPopup('e250')" class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 transition">
+                                    <div class="text-sm">🩸</div>
+                                    <div class="text-[10px] font-bold text-rose-300 mt-0.5">NO Düşüşü</div>
+                                </button>
+                                <button onclick="openPopup('kalp')" class="p-2 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 transition">
+                                    <div class="text-sm animate-heartbeat">❤️</div>
+                                    <div class="text-[10px] font-bold text-purple-300 mt-0.5">Hipertansiyon</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-slate-400 mt-3 text-center">
+                            👆 Kodların üzerine tıklayarak biyolojik etki pop-up'larını açabilirsiniz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. PROJENİN AMACI & HEDEFLERİ (4 TEMEL SÜTUN) -->
+    <!-- ===================================================================== -->
+    <section id="proje-amaci" class="relative z-10 py-14 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-400">PROJE VİZYONU & AMACIMIZ</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Bu Platform Neden Tasarlandı?</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-3 leading-relaxed">
+                Amacımız; karmaşık hukuki mevzuat metinlerini ve bilimsel klinik verileri herkesin anlayabileceği görsel, etkileşimli ve uygulanabilir bir tüketici rehberine dönüştürmektir.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Kart 1 -->
+            <div class="glass-card p-6 rounded-3xl transition duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl mb-4">⚖️</div>
+                    <h3 class="text-base font-extrabold text-white">1. Etiket Okuryazarlığı</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Türk Gıda Kodeksi (No: 1247832) kapsamında yasaklanan "hakiki", "ev yapımı", "%100 doğal" gibi yanıltıcı ifadeleri ve zorunlu punto kurallarını öğretmek.
+                    </p>
+                </div>
+                <button onclick="openPopup('tgkKural')" class="mt-4 text-left text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                    <span>Detaylı Kuralı Gör</span> <span>→</span>
+                </button>
+            </div>
+
+            <!-- Kart 2 -->
+            <div class="glass-card p-6 rounded-3xl transition duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl mb-4">🇪🇺</div>
+                    <h3 class="text-base font-extrabold text-white">2. AB İzlenebilirlik & Taşıma</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        (AT) 1333/2008 Tüzüğü kapsamındaki E-kodlarının gerçek anlamını, Taşıma İlkesini (Carry-Over) ve özel uyarı gerektiren maddeleri şeffaflaştırmak.
+                    </p>
+                </div>
+                <button onclick="openPopup('abPaket')" class="mt-4 text-left text-xs font-bold text-sky-400 hover:text-sky-300 flex items-center gap-1">
+                    <span>AB İlkelerini İncele</span> <span>→</span>
+                </button>
+            </div>
+
+            <!-- Kart 3 -->
+            <div class="glass-card p-6 rounded-3xl transition duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-2xl mb-4">🫀</div>
+                    <h3 class="text-base font-extrabold text-white">3. Kardiyovasküler Koruma</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        2026 kohort çalışmasında hipertansiyon ve damar sertleşmesiyle ilişkilendirilen 8 kritik katkı maddesinin bağırsak ve damar mekanizmasını göstermek.
+                    </p>
+                </div>
+                <button onclick="openPopup('sekizKatki')" class="mt-4 text-left text-xs font-bold text-rose-400 hover:text-rose-300 flex items-center gap-1">
+                    <span>8 Katkı Listesini Aç</span> <span>→</span>
+                </button>
+            </div>
+
+            <!-- Kart 4 -->
+            <div class="glass-card p-6 rounded-3xl transition duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-2xl mb-4">🥗</div>
+                    <h3 class="text-base font-extrabold text-white">4. 7 Adımlı Sağlıklı Dönüşüm</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Yüksek sodyumlu ve katkılı paketli gıdalar yerine potasyum dengeli, az işlenmiş ve ev yapımı alternatiflere geçiş planı sunmak.
+                    </p>
+                </div>
+                <button onclick="openPopup('yediAdim')" class="mt-4 text-left text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                    <span>7 Adımı Uygula</span> <span>→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. ETKİLEŞİMLİ BELGESEL VİDEO & SENKRONİZE SAHNE ANİMASYONU -->
+    <!-- ===================================================================== -->
+    <section id="video-sahne" class="relative z-10 py-14 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="glass-card rounded-3xl p-5 sm:p-8 border border-sky-500/25 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-xs font-bold">VİDEO & ANİMASYONLU SAHNE ANALİZİ</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Gıda Etiketleme ve Tüketici Şeffaflığı Videosu</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        Aynı klasördeki <strong>video.mp4</strong> dosyasını doğrudan oynatın veya sahne butonlarına tıklayarak zaman damgalarına atlayın.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <label for="local-video-picker" class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-950 transition flex items-center gap-2">
+                        <span>📂 video.mp4 Seç</span>
+                        <input id="local-video-picker" type="file" accept="video/mp4,video/*" class="hidden" onchange="loadLocalVideoFile(event)">
+                    </label>
+                    <button onclick="playAnimatedStory()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-lg shadow-sky-950 transition flex items-center gap-2">
+                        <span>▶️ Senkronize Sunumu Başlat</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Sol: Video Oynatıcı (Aynı klasördeki video.mp4 dosyasını doğrudan oynatır) -->
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-video shadow-2xl group">
+                        <video id="project-video" class="w-full h-full object-cover" src="video.mp4" controls playsinline preload="auto">
+                            Tarayıcınız HTML5 video etiketini desteklemiyor.
+                        </video>
+
+                        <!-- Video Dosyası Bulunamazsa veya Senkronize Animasyon Açıldığında Çalışan İnteraktif Sahne -->
+                        <div id="interactive-cinema" class="hidden absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 flex flex-col justify-between p-5 sm:p-7">
+                            <div class="flex items-center justify-between">
+                                <span id="cinema-time-badge" class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-bold">00:00 - 00:02 • SAHNE 1/4</span>
+                                <button onclick="closeCinema()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-bold">✕ Video Moduna Dön</button>
+                            </div>
+
+                            <!-- Dinamik SVG Animasyon Alanı -->
+                            <div id="cinema-visual" class="my-auto flex flex-col items-center justify-center text-center py-2">
+                                <!-- JS ile sahneye göre doldurulur -->
+                            </div>
+
+                            <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 text-center">
+                                <p id="cinema-subtitle" class="text-xs sm:text-sm font-semibold text-white">
+                                    "Gıda etiketleri, sağlığımızı korumak için en önemli rehberimizdir."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sahne Zaman Çizelgesi Butonları (Videodaki 4 Ana Sahne) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button onclick="jumpToScene(0)" id="scene-btn-0" class="scene-btn p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 text-left transition">
+                            <div class="text-[10px] font-mono text-emerald-400 font-bold">00:00 • Etiket & Alerjen</div>
+                            <div class="text-xs font-bold text-white truncate mt-0.5">Besin Değerleri</div>
+                        </button>
+                        <button onclick="jumpToScene(2)" id="scene-btn-1" class="scene-btn p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left transition">
+                            <div class="text-[10px] font-mono text-amber-400 font-bold">00:02 • Yakın Plan</div>
+                            <div class="text-xs font-bold text-white truncate mt-0.5">E466 & E250 Kodu</div>
+                        </button>
+                        <button onclick="jumpToScene(4)" id="scene-btn-2" class="scene-btn p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left transition">
+                            <div class="text-[10px] font-mono text-rose-400 font-bold">00:04 • Bağırsak</div>
+                            <div class="text-xs font-bold text-white truncate mt-0.5">Bariyer & Mikrobiyota</div>
+                        </button>
+                        <button onclick="jumpToScene(6)" id="scene-btn-3" class="scene-btn p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left transition">
+                            <div class="text-[10px] font-mono text-sky-400 font-bold">00:06 • Dolaşım & Kalp</div>
+                            <div class="text-xs font-bold text-white truncate mt-0.5">Damar İltihaplanması</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sağ: Videodan Çıkarılan Canlı Biyolojik Akış Kartları -->
+                <div class="lg:col-span-5 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-500/40 transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0">E466</div>
+                            <div>
+                                <h4 class="text-sm font-extrabold text-white">Karboksimetil Selüloz (Emülgatör)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Bağırsak koruyucu mukus tabakasını incelterek bakterilerin epitel hücrelerine temas etmesine ve mikrobiyota dengesinin bozulmasına yol açar.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-rose-500/40 transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center font-extrabold text-sm shrink-0">E250</div>
+                            <div>
+                                <h4 class="text-sm font-extrabold text-white">Sodyum Nitrit (Koruyucu)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Kandaki iltihaplanmayı (inflamasyonu) tetikler, nitrik oksit üretimini azaltarak damar sertleşmesi ve hipertansiyon riskini büyütür.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/60 to-sky-950/60 border border-emerald-500/30">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs font-extrabold text-emerald-300">SHAP / VİDEO SONUÇ MESAJI</div>
+                                <div class="text-sm font-bold text-white mt-0.5">"Şeffaf Etiket, Sağlıklı Gelecek"</div>
+                                <p class="text-xs text-slate-300 mt-1">Bilinçli seçimler ile kalbinizi ve damar sağlığınızı koruyun.</p>
+                            </div>
+                            <span class="text-3xl animate-heartbeat">💚</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. İNTERAKTİF KARŞILAŞTIRMA & MEVZUAT KARTLARI -->
+    <!-- ===================================================================== -->
+    <section id="mevzuat-analiz" class="relative z-10 py-12 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-sky-400">İNTERAKTİF BİLGİ KARTLARI</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Aşırı İşlenmiş Gıdalar vs. Bütünsel Doğal Beslenme</h2>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="filterCards('all')" class="filter-tab px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 text-xs font-extrabold transition">Tümü</button>
+                <button onclick="filterCards('risk')" class="filter-tab px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-bold transition">Riskli Katkılar</button>
+                <button onclick="filterCards('law')" class="filter-tab px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-bold transition">Mevzuat Kuralları</button>
+            </div>
+        </div>
+
+        <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- JS ile dinamik kartlar oluşturulacak -->
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. 3 ÇOKTAN SEÇMELİ ANİMASYONLU BİLGİ YARIŞMASI (QUIZ) -->
+    <!-- ===================================================================== -->
+    <section id="bilgi-yarismasi" class="relative z-10 py-16 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 border-2 border-emerald-500/30 shadow-2xl relative overflow-hidden">
+            <!-- Üst Başlık ve İlerleme Çubuğu -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">
+                        🧠 ETKİLEŞİMLİ FARKINDALIK TESTİ (3 SORU)
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Etiket Dedektifi Bilgi Yarışması</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        Her soruyu özel görsel animasyonuyla inceleyin, doğru seçeneği bularak sertifikanızı kazanın!
+                    </p>
+                </div>
+
+                <!-- Soru Adım Göstergesi -->
+                <div class="flex items-center gap-2.5 bg-slate-950/90 px-4 py-2.5 rounded-2xl border border-slate-800">
+                    <div id="step-dot-0" class="w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center transition">1</div>
+                    <div class="w-6 h-1 rounded-full bg-slate-800"><div id="step-line-0" class="h-full w-0 bg-emerald-400 transition-all duration-500"></div></div>
+                    <div id="step-dot-1" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-400 font-extrabold text-xs flex items-center justify-center transition">2</div>
+                    <div class="w-6 h-1 rounded-full bg-slate-800"><div id="step-line-1" class="h-full w-0 bg-emerald-400 transition-all duration-500"></div></div>
+                    <div id="step-dot-2" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-400 font-extrabold text-xs flex items-center justify-center transition">3</div>
+                </div>
+            </div>
+
+            <!-- Soru Konteyneri -->
+            <div id="quiz-body" class="mt-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Sol: Soruyu Anlatan Canlı SVG Animasyon Sahnesi -->
+                    <div class="lg:col-span-5">
+                        <div id="quiz-animation-stage" class="rounded-2xl bg-slate-950 border border-slate-800 p-5 min-h-[230px] flex flex-col items-center justify-center relative overflow-hidden">
+                            <!-- JS ile her soruya özel animasyonlu sahne çizilecek -->
+                        </div>
+                    </div>
+
+                    <!-- Sağ: Soru Metni ve Çoktan Seçmeli Şıklar -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span id="quiz-category-tag" class="text-xs font-extrabold text-sky-400 uppercase tracking-wider">SORU 1 / 3 • MEVZUAT ANALİZİ</span>
+                            <span id="quiz-score-badge" class="text-xs font-bold text-slate-400">Skor: 0 / 3</span>
+                        </div>
+
+                        <h3 id="quiz-question-text" class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+                            Soru yükleniyor...
+                        </h3>
+
+                        <!-- Şıklar -->
+                        <div id="quiz-options" class="space-y-2.5 pt-1">
+                            <!-- JS ile 4 şık eklenecek -->
+                        </div>
+
+                        <!-- Açıklama / Geri Bildirim Kutusu -->
+                        <div id="quiz-feedback" class="hidden p-4 rounded-2xl border text-xs sm:text-sm leading-relaxed">
+                            <!-- Doğru / Yanlış açıklaması -->
+                        </div>
+
+                        <!-- İleri Butonu -->
+                        <div class="flex justify-end pt-2">
+                            <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition transform hover:-translate-y-0.5">
+                                Sonraki Soruya Geç →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sonuç & Sertifika Ekranı (3 Soru Bitince Açılır) -->
+            <div id="quiz-result" class="hidden mt-6 text-center py-6 space-y-5">
+                <div class="inline-flex w-20 h-20 rounded-3xl bg-gradient-to-tr from-emerald-500 to-sky-500 items-center justify-center text-4xl shadow-xl animate-bounce">
+                    🏆
+                </div>
+                <h3 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-white">Tebrikler! Etiket Okuryazarlığı Tamamlandı</h3>
+                <p id="result-desc" class="text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+                    Tüm soruları inceleyerek Türk Gıda Kodeksi etiket kurallarını ve katkı maddelerinin kardiyovasküler etkilerini başarıyla analiz ettiniz.
+                </p>
+
+                <div class="max-w-md mx-auto bg-slate-950/90 border border-emerald-500/40 rounded-2xl p-4">
+                    <div class="text-xs text-slate-400">TOPLAM BAŞARI PUANINIZ</div>
+                    <div id="final-score-text" class="text-4xl font-black text-emerald-400 mt-1">3 / 3</div>
+                    <div class="text-[11px] text-emerald-300 mt-1 font-semibold">Bilinçli Tüketici Rozeti Kazanıldı ✨</div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm transition">
+                        🔄 Testi Tekrar Çöz
+                    </button>
+                    <button onclick="openPopup('yediAdim')" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                        📋 7 Adımlı Sağlıklı Alışveriş Planını Gör
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-slate-800/80 bg-slate-950/90 py-8 px-4 text-center text-xs text-slate-400">
+        <div class="max-w-5xl mx-auto space-y-2">
+            <p class="font-bold text-slate-300">Şeffaf Etiket, Sağlıklı Gelecek • Tüketici Bilgilendirme ve Gıda Güvenliği Platformu</p>
+            <p>Kaynaklar: Türk Gıda Kodeksi Etiketleme Kılavuzu (No: 1247832), AB Gıda İyileştirme Paketi (AT 1332–1334/2008) ve 2026 Kardiyovasküler Kohort Bulguları.</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- ETKİLEŞİMLİ POP-UP MODAL PENCERESİ -->
+    <!-- ===================================================================== -->
+    <div id="modal-backdrop" onclick="closePopupOnBackdrop(event)" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div id="modal-card" class="modal-pop w-full max-w-xl bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-7 shadow-2xl relative">
+            <button onclick="closePopup()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 font-bold flex items-center justify-center transition">
+                ✕
+            </button>
+            <div id="modal-badge" class="inline-block px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-extrabold mb-2">BİLGİ KARTI</div>
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white">Başlık</h3>
+            <div id="modal-content" class="mt-4 text-xs sm:text-sm text-slate-300 space-y-3 leading-relaxed max-h-[65vh] overflow-y-auto pr-1">
+                <!-- Pop-up içeriği JS ile doldurulur -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: ANİMASYONLAR, POP-UPLAR, VİDEO SENKRONİZASYONU VE 3 SORU -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. ARKA PLAN UÇUŞAN MOLEKÜL & PARÇACIK ANİMASYONU (CANVAS)
+        // ---------------------------------------------------------------------
+        const bgCanvas = document.getElementById('bg-particles');
+        const bgCtx = bgCanvas.getContext('2d');
+        let bgDots = [];
+
+        function resizeBg() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+        }
+
+        function initBgDots() {
+            bgDots = [];
+            const colors = ['#10b981', '#38bdf8', '#f43f5e', '#f59e0b'];
+            for (let i = 0; i < 36; i++) {
+                bgDots.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: (Math.random() - 0.5) * 0.6,
+                    r: 2 + Math.random() * 3.5,
+                    color: colors[i % colors.length]
+                });
+            }
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            for (let i = 0; i < bgDots.length; i++) {
+                const d = bgDots[i];
+                d.x += d.vx;
+                d.y += d.vy;
+                if (d.x < 0 || d.x > bgCanvas.width) d.vx *= -1;
+                if (d.y < 0 || d.y > bgCanvas.height) d.vy *= -1;
+
+                bgCtx.beginPath();
+                bgCtx.fillStyle = d.color;
+                bgCtx.globalAlpha = 0.45;
+                bgCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                bgCtx.fill();
+
+                // Yakın noktalar arası moleküler bağ çizgisi
+                for (let j = i + 1; j < bgDots.length; j++) {
+                    const d2 = bgDots[j];
+                    const dist = Math.hypot(d.x - d2.x, d.y - d2.y);
+                    if (dist < 130) {
+                        bgCtx.beginPath();
+                        bgCtx.strokeStyle = d.color;
+                        bgCtx.globalAlpha = (1 - dist / 130) * 0.16;
+                        bgCtx.lineWidth = 1;
+                        bgCtx.moveTo(d.x, d.y);
+                        bgCtx.lineTo(d2.x, d2.y);
+                        bgCtx.stroke();
+                    }
+                }
+            }
+            bgCtx.globalAlpha = 1;
+            requestAnimationFrame(animateBg);
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. ETKİLEŞİMLİ POP-UP İÇERİKLERİ
+        // ---------------------------------------------------------------------
+        const POPUP_DATA = {
+            manifesto: {
+                badge: 'PROJE MANİFESTOSU',
+                title: 'Neden "Şeffaf Etiket, Sağlıklı Gelecek"?',
+                html: `
+                    <p>Günümüzde market raflarındaki işlenmiş gıdalar; parlak görseller, <strong>"ev yapımı"</strong>, <strong>"hakiki"</strong> veya <strong>"%100 doğal"</strong> gibi yanıltıcı ifadelerle tüketicilerin algısını yönlendirebilmektedir.</p>
+                    <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+                        <div class="font-bold text-emerald-400">🎯 3 Temel Hedefimiz:</div>
+                        <ul class="list-disc list-inside space-y-1 text-xs text-slate-300">
+                            <li><strong>Yasal Farkındalık:</strong> Türk Gıda Kodeksi (No: 1247832) ve AB mevzuatı ile tüketici haklarını öğretmek.</li>
+                            <li><strong>Biyolojik Okuryazarlık:</strong> E466, E250, Eritritol ve Fosfat gibi katkı maddelerinin bağırsak bariyeri ve damar sağlığı üzerindeki etkilerini görünür kılmak.</li>
+                            <li><strong>Uygulanabilir Çözüm:</strong> Sodyum-tuz dönüşümü ve 7 adımlı alışveriş planı ile kalp sağlığını korumak.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            tuzHesap: {
+                badge: 'TGK BÖLÜM 10 • BESLENME BİLDİRİMİ',
+                title: 'Sodyumdan Tuz Hesaplama Aracı',
+                html: `
+                    <p>Türk Gıda Kodeksi uyarınca etiketlerde "sodyum" yerine <strong>"tuz"</strong> bildirimi zorunludur. Formül: <code class="px-2 py-0.5 rounded bg-slate-800 text-emerald-300 font-bold">Tuz = Sodyum × 2,5</code></p>
+                    <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3 mt-2">
+                        <label class="block text-xs font-bold text-slate-300">100 gram üründeki Sodyum miktarını girin (mg):</label>
+                        <input id="sodium-input" type="number" value="1200" oninput="calcSalt()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold focus:outline-none focus:border-emerald-400" />
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                            <span class="text-xs text-slate-400">Etikette Yazması Gereken Tuz:</span>
+                            <span id="salt-output" class="text-xl font-black text-rose-400">3,00 g Tuz</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400">💡 Örnek: 100 g salamda 1200 mg sodyum = 3,00 g tuz bulunur (Günlük sınırın %60'ı!).</p>
+                    </div>
+                `
+            },
+            alerjen14: {
+                badge: 'TGK BÖLÜM 4 • EK-1 ZORUNLU LİSTE',
+                title: 'Bildirimi Zorunlu 14 Alerjen Madde',
+                html: `
+                    <p>Ambalajlı veya ambalajsız (restoran, kantin, otomat) tüm gıdalarda aşağıdaki <strong>14 alerjen</strong> punto, stil veya arka plan rengiyle vurgulanmak zorundadır:</p>
+                    <div class="grid grid-cols-2 gap-2 text-xs mt-2">
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">1. Gluten içeren tahıllar</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">2. Kabuklular (Karides vb.)</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">3. Yumurta</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">4. Balık</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">5. Yerfıstığı</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">6. Soya</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">7. Süt (Laktoz dahil)</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">8. Sert kabuklu meyveler</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">9. Kereviz</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">10. Hardal</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">11. Susam tohumu</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">12. Kükürt dioksit / Sülfit (>10mg)</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">13. Acı bakla (Lupin)</div>
+                        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800">14. Yumuşakçalar</div>
+                    </div>
+                `
+            },
+            e466: {
+                badge: '2026 KOHORT ANALİZİ • EMÜLGATÖR',
+                title: 'E466 (Karboksimetil Selüloz) & Bağırsak Bariyeri',
+                html: `
+                    <p>Dondurma, hazır soslar ve paketli tatlılarda kıvam verici olarak kullanılan <strong>E466</strong>, bağırsak yüzeyindeki koruyucu mukus tabakasını inceltir.</p>
+                    <div class="p-3.5 rounded-2xl bg-amber-950/30 border border-amber-500/30 text-xs space-y-1.5">
+                        <div class="font-bold text-amber-300">Hasar Zinciri:</div>
+                        <p>Mukus İncelmesi ➔ Bakterilerin Epitel Hücrelerine Teması ➔ Kronik İnflamasyon & Sitokin Artışı ➔ Nitrik Oksit (NO) Düşüşü ➔ Damar Sertleşmesi.</p>
+                    </div>
+                `
+            },
+            e250: {
+                badge: '2026 KOHORT ANALİZİ • KORUYUCU',
+                title: 'E250 / E251 (Sodyum Nitrit ve Nitrat)',
+                html: `
+                    <p>Salam, sosis, sucuk ve jambon gibi şarküteri ürünlerinde kullanılan <strong>E250</strong>, vücutta nitrozamin oluşumuna ve damar iç yüzeyinde (endotel) hasara yol açarak hipertansiyon riskini artırır.</p>
+                    <p class="text-xs text-emerald-300 font-bold">💡 Öneri: İşlenmiş et tüketimini haftada 2 porsiyonun altında tutun ve nitrit içermeyen alternatifleri seçin.</p>
+                `
+            },
+            kalp: {
+                badge: 'KARDİYOVASKÜLER SONUÇ',
+                title: 'Damar Sertleşmesi ve Hipertansiyon Riski',
+                html: `
+                    <p>90.000'den fazla yetişkinin 8 yıl izlendiği çalışmada; emülgatörler, yapay tatlandırıcılar (eritritol, ksilitol, aspartam), nitritler ve inorganik fosfatların birlikte tüketiminin yüksek tansiyon ve pıhtılaşma riskini belirgin artırdığı gösterilmiştir.</p>
+                `
+            },
+            tgkKural: {
+                badge: 'TGK NO: 1247832',
+                title: 'Yasaklı ve Şartlı Etiket İfadeleri',
+                html: `
+                    <ul class="space-y-2 text-xs">
+                        <li class="p-2.5 rounded-xl bg-rose-950/30 border border-rose-500/30">🚫 <strong>"%100 Doğal", "Hakiki", "Gerçek":</strong> Kullanımı kesinlikle yasaktır.</li>
+                        <li class="p-2.5 rounded-xl bg-rose-950/30 border border-rose-500/30">🚫 <strong>"Ev Yapımı":</strong> Endüstriyel ürünlerde yasaktır; yalnızca "ev yapımı tadında" yazılabilir.</li>
+                        <li class="p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30">✅ <strong>İkame Bileşen Kuralı:</strong> Et yerine soya kullanıldıysa ürün adının yanında en az <strong>%75 punto</strong> ile yazılmalıdır.</li>
+                    </ul>
+                `
+            },
+            abPaket: {
+                badge: 'AB TÜZÜKLERİ (AT) 1332-1334/2008',
+                title: 'E-Kodları ve Taşıma İlkesi (Carry-Over)',
+                html: `
+                    <p><strong>E-Numarası:</strong> Avrupa'da onaylanmış katkı maddelerinin evrensel kimlik kodudur. Numaranın büyüklüğü zarar derecesini değil, kimyasal sınıfını gösterir.</p>
+                    <p><strong>Taşıma İlkesi:</strong> Hammadde kaynaklı gelen katkı maddesi nihai üründe işlev görmese bile, alerjenik ise (örneğin sülfitler veya azo boyaları) etikette bildirilmek zorundadır.</p>
+                `
+            },
+            sekizKatki: {
+                badge: '8 RİSKLİ KATKI MADDESİ',
+                title: 'Tansiyon ve Kalp Riskiyle İlişkili 8 Madde',
+                html: `
+                    <div class="space-y-2 text-xs">
+                        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800"><strong>1-3. Emülgatörler (E466, E433, E471):</strong> Bağırsak mukusunu inceltir, kronik inflamasyon yapar.</div>
+                        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800"><strong>4-6. Tatlandırıcılar (Eritritol, Ksilitol, E951 Aspartam):</strong> Trombosit pıhtılaşma eğilimini artırır, mikrobiyotayı bozar.</div>
+                        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800"><strong>7. Sodyum Nitrit/Nitrat (E250/E251):</strong> Endotel hasarı ve hipertansiyon.</div>
+                        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800"><strong>8. İnorganik Fosfatlar (E338–E452):</strong> FGF23 yolağı üzerinden damar kireçlenmesi.</div>
+                    </div>
+                `
+            },
+            yediAdim: {
+                badge: 'UYGULAMA REHBERİ',
+                title: 'Kardiyovasküler Riski Azaltan 7 Adım',
+                html: `
+                    <ol class="list-decimal list-inside space-y-2 text-xs">
+                        <li><strong>İçindekileri Sondan Okuyun:</strong> Liste ne kadar kısaysa ürün o kadar az işlenmiştir.</li>
+                        <li><strong>İlk 5 Maddeyi Tarayın:</strong> Şeker, sodyum veya E466/E471 ilk 5'teyse tüketimi azaltın.</li>
+                        <li><strong>İşlenmiş Et Sınırı:</strong> Nitritli ürünleri haftada 2 porsiyonun altında tutun.</li>
+                        <li><strong>Gizli Sodyuma Dikkat:</strong> Ekmek ve eritilmiş peynir porsiyonlarını küçültün.</li>
+                        <li><strong>Şekersiz Ürünleri Sınırlayın:</strong> Eritritol ve ksilitolü günlük tüketmeyin.</li>
+                        <li><strong>Günde 2 Öğün Ev Yemeği:</strong> Taze hammaddelerle evde yemek hazırlayın.</li>
+                        <li><strong>Potasyum Dengesi:</strong> Muz, avokado, yeşillik ve baklagil ile sodyumu dengeleyin.</li>
+                    </ol>
+                `
+            }
+        };
+
+        function openPopup(key) {
+            const data = POPUP_DATA[key];
+            if (!data) return;
+            document.getElementById('modal-badge').textContent = data.badge;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-content').innerHTML = data.html;
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+        }
+
+        function closePopup() {
+            document.getElementById('modal-backdrop').classList.add('hidden');
+        }
+
+        function closePopupOnBackdrop(e) {
+            if (e.target.id === 'modal-backdrop') closePopup();
+        }
+
+        function calcSalt() {
+            const mg = parseFloat(document.getElementById('sodium-input').value) || 0;
+            const salt = ((mg / 1000) * 2.5).toFixed(2).replace('.', ',');
+            document.getElementById('salt-output').textContent = `${salt} g Tuz`;
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. VİDEO & SENKRONİZE ANİMASYON SAHNELERİ
+        // ---------------------------------------------------------------------
+        const VIDEO_SCENES = [
+            {
+                time: '00:00 - 00:02 • SAHNE 1/4',
+                subtitle: '"Gıda etiketleri, sağlığımızı korumak için en önemli rehberimizdir."',
+                svg: `<div class="p-4 rounded-2xl bg-slate-900 border border-emerald-500/40 max-w-sm mx-auto animate-float-slow">
+                        <div class="text-xs font-extrabold text-emerald-400 mb-2">BESİN DEĞERLERİ & ALERJENLER</div>
+                        <div class="flex justify-center gap-2 text-xs">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">⚠️ Gluten</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">⚠️ Soya</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 mt-2">Alerjen maddeler etiketlerde koyu veya farklı renkle vurgulanmalıdır.</p>
+                      </div>`
+            },
+            {
+                time: '00:02 - 00:04 • SAHNE 2/4',
+                subtitle: '"İçindekiler listesindeki E466 ve E250 gibi katkı maddelerine dikkat edin."',
+                svg: `<div class="flex flex-wrap justify-center gap-3 max-w-md mx-auto">
+                        <div class="p-3.5 rounded-2xl bg-sky-950/70 border border-sky-400/50 animate-bounce">
+                            <div class="text-sm font-black text-sky-300">E466</div>
+                            <div class="text-[11px] text-white font-bold">Emülgatör / Kıvam Arttırıcı</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-amber-950/70 border border-amber-400/50 animate-pulse">
+                            <div class="text-sm font-black text-amber-300">E250</div>
+                            <div class="text-[11px] text-white font-bold">Koruyucu / Sodyum Nitrit</div>
+                        </div>
+                      </div>`
+            },
+            {
+                time: '00:04 - 00:06 • SAHNE 3/4',
+                subtitle: '"E466 ve E250 bağırsak bariyer hasarına ve mikrobiyota dengesizliğine yol açabilir."',
+                svg: `<div class="p-4 rounded-2xl bg-rose-950/40 border border-rose-500/40 max-w-sm mx-auto">
+                        <div class="text-2xl mb-1">🦠 ➡️ 🧱</div>
+                        <div class="text-xs font-extrabold text-rose-300">BAĞIRSAK BARİYER HASARI</div>
+                        <p class="text-[11px] text-slate-300 mt-1">Koruyucu mukus tabakası incelir, epitel geçirgenliği artar ve inflamasyon başlar.</p>
+                      </div>`
+            },
+            {
+                time: '00:06 - 00:09 • SAHNE 4/4',
+                subtitle: '"Bilinçli seçimler ile kalbinizi koruyun: Şeffaf Etiket, Sağlıklı Gelecek!"',
+                svg: `<div class="p-4 rounded-2xl bg-emerald-950/50 border border-emerald-400/50 max-w-sm mx-auto">
+                        <div class="text-3xl animate-heartbeat mb-1">❤️🛡️</div>
+                        <div class="text-sm font-extrabold text-emerald-300">ŞEFFAF ETİKET, SAĞLIKLI GELECEK</div>
+                        <p class="text-[11px] text-slate-200 mt-1">Damar iltihaplanmasını önlemek için az işlenmiş, doğal gıdaları seçin.</p>
+                      </div>`
+            }
+        ];
+
+        let cinemaTimer = null;
+
+        function jumpToScene(sec) {
+            const video = document.getElementById('project-video');
+            const idx = sec === 0 ? 0 : sec === 2 ? 1 : sec === 4 ? 2 : 3;
+
+            // Sahne butonlarını güncelle
+            document.querySelectorAll('.scene-btn').forEach((btn, i) => {
+                btn.classList.toggle('border-emerald-500/50', i === idx);
+                btn.classList.toggle('border-slate-800', i !== idx);
+            });
+
+            // Eğer video dosyası tarayıcıda yüklendiyse videoyu ilgili saniyeye sar
+            if (video.readyState >= 1 && !isNaN(video.duration)) {
+                closeCinema();
+                video.currentTime = sec;
+                video.play().catch(() => {});
+            } else {
+                // Video dosyası dış ortamda yoksa senkronize animasyon sahnesini aç
+                showCinemaScene(idx);
+            }
+        }
+
+        function showCinemaScene(idx) {
+            const cinema = document.getElementById('interactive-cinema');
+            const scene = VIDEO_SCENES[idx];
+            cinema.classList.remove('hidden');
+            document.getElementById('cinema-time-badge').textContent = scene.time;
+            document.getElementById('cinema-visual').innerHTML = scene.svg;
+            document.getElementById('cinema-subtitle').textContent = scene.subtitle;
+        }
+
+        function playAnimatedStory() {
+            clearInterval(cinemaTimer);
+            let current = 0;
+            showCinemaScene(0);
+            cinemaTimer = setInterval(() => {
+                current++;
+                if (current >= VIDEO_SCENES.length) {
+                    clearInterval(cinemaTimer);
+                    return;
+                }
+                showCinemaScene(current);
+            }, 2600);
+        }
+
+        function closeCinema() {
+            clearInterval(cinemaTimer);
+            document.getElementById('interactive-cinema').classList.add('hidden');
+        }
+
+        function loadLocalVideoFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const video = document.getElementById('project-video');
+            closeCinema();
+            video.src = URL.createObjectURL(file);
+            video.load();
+            video.play().catch(() => {});
+        }
+
+        // Video dosyası yüklenemezse otomatik olarak sahne 0'ı hazırla
+        document.getElementById('project-video').addEventListener('error', () => {
+            showCinemaScene(0);
+        }, true);
+
+        // ---------------------------------------------------------------------
+        // 4. KARŞILAŞTIRMA & MEVZUAT KARTLARI
+        // ---------------------------------------------------------------------
+        const INFO_CARDS = [
+            {
+                type: 'risk',
+                badge: 'EMÜLGATÖRLER (E466, E433, E471)',
+                color: 'amber',
+                title: 'Bağırsak Mukusu & Nitrik Oksit Kaybı',
+                desc: 'Dondurma, hazır sos ve paketli bisküvilerde bulunur. Bağırsak mukusunu incelterek kronik inflamasyonu tetikler ve damar gevşemesini sağlayan nitrik oksidi azaltır.'
+            },
+            {
+                type: 'risk',
+                badge: 'POLİOLLER (ERİTRİTOL & KSİLİTOL)',
+                color: 'rose',
+                title: 'Trombosit Reaktivitesi & Pıhtı Riski',
+                desc: 'Şekersiz/diyet tatlılarda ve sakızlarda yer alır. Plazma seviyeleri yükseldiğinde trombositlerin birbirine yapışma (agregasyon) hızını artırır.'
+            },
+            {
+                type: 'law',
+                badge: 'TGK BÖLÜM 5 & 8',
+                color: 'emerald',
+                title: 'İkame Bileşen & % Miktar Zorunluluğu',
+                desc: 'Et yerine soya kullanıldıysa ürün adının yanında en az %75 punto ile yazılmalıdır. Görselinde meyve bulunan ürünlerde meyve yüzdesi (%) belirtilmelidir.'
+            },
+            {
+                type: 'risk',
+                badge: 'İNORGANİK FOSFATLAR (E338–E452)',
+                color: 'purple',
+                title: 'FGF23 Yolağı & Damar Kireçlenmesi',
+                desc: 'Kola, eritilmiş peynir ve hazır çorbalarda bulunur. Aşırı inorganik fosfat alımı arteriyel sertleşmeye ve damar kalsifikasyonuna yol açar.'
+            },
+            {
+                type: 'law',
+                badge: 'TGK BÖLÜM 9',
+                color: 'sky',
+                title: 'STT ve TETT Arasındaki Kritik Fark',
+                desc: 'Son Tüketim Tarihi (STT) mikrobiyolojik açıdan kolay bozulan gıdalardadır ve geçince satılamaz. TETT ise tat/koku gibi duyusal kalite süresini gösterir.'
+            },
+            {
+                type: 'law',
+                badge: 'AB (AT) 1333/2008 MADDE 21',
+                color: 'teal',
+                title: 'Özel Etiket Uyarı Şartları',
+                desc: 'Aspartam (E951) için "Fenilalanin kaynağı içerir", Azo boyaları için ise "Çocuklarda dikkat ve aktivite üzerinde olumsuz etki" uyarısı zorunludur.'
+            }
+        ];
+
+        function renderCards(filter = 'all') {
+            const grid = document.getElementById('cards-grid');
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? INFO_CARDS : INFO_CARDS.filter(c => c.type === filter);
+
+            filtered.forEach(c => {
+                const el = document.createElement('div');
+                el.className = 'glass-card p-5 rounded-2xl transition duration-300 hover:-translate-y-1 flex flex-col justify-between';
+                el.innerHTML = `
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-${c.color}-500/15 text-${c.color}-300 text-[11px] font-extrabold">${c.badge}</span>
+                        <h3 class="text-base font-extrabold text-white mt-3">${c.title}</h3>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">${c.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(el);
+            });
+        }
+
+        function filterCards(type) {
+            renderCards(type);
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. 3 ÇOKTAN SEÇMELİ ANİMASYONLU BİLGİ YARIŞMASI (QUIZ)
+        // ---------------------------------------------------------------------
+        const QUIZ_QUESTIONS = [
+            {
+                category: 'SORU 1 / 3 • TÜRK GIDA KODEKSİ ETİKETLEME',
+                question: 'Etli mantı veya salam gibi bir üründe et yerine kısmen "soya proteini" kullanıldıysa, Türk Gıda Kodeksi’ne göre etikette nasıl belirtilmelidir?',
+                animationHTML: `
+                    <div class="w-full text-center space-y-3">
+                        <div class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-extrabold animate-pulse">🔍 ETİKET PUNTO ANALİZİ</div>
+                        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-700 mx-auto max-w-xs shadow-lg">
+                            <div class="text-lg font-black text-white tracking-wide">DANA SALAM</div>
+                            <div class="mt-1 text-sm font-extrabold text-emerald-400 animate-bounce border border-dashed border-emerald-400/60 rounded-lg py-1 px-2">
+                                (Soya Proteini İlaveli - %75 Punto!)
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400">İkame bileşenin ürün adının yanında görünürlüğü test ediliyor...</p>
+                    </div>
+                `,
+                options: [
+                    'Sadece içindekiler listesinin en sonunda küçük puntoyla yazılması yeterlidir.',
+                    'Gıdanın adının çok yakınında, gıdanın adının yazıldığı punto büyüklüğünün en az %75’i kadar puntoyla yazılmalıdır.',
+                    'Ürünün ön yüzüne "Ev Yapımı" ibaresi eklenerek tüketici bilgilendirilir.',
+                    'Ambalajın üzerine "S" veya "F" harfi kodlanarak gizlenebilir.'
+                ],
+                correctIndex: 1,
+                explanation: 'Doğru! Türk Gıda Kodeksi Bölüm 5 uyarınca; gıdada bulunması beklenen bir bileşen ikame edildiyse, ikame bileşen gıdanın adının hemen yanında ve ürün adının punto büyüklüğünün en az %75’i büyüklüğünde yazılmalıdır.'
+            },
+            {
+                category: 'SORU 2 / 3 • 2026 KARDİYOVASKÜLER KOHORTU',
+                question: 'Dondurma ve hazır soslarda kullanılan E466 (Karboksimetil selüloz) gibi emülgatörler hangi biyolojik mekanizma ile yüksek tansiyon (hipertansiyon) riskini artırır?',
+                animationHTML: `
+                    <div class="w-full text-center space-y-3">
+                        <div class="inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-[11px] font-extrabold">🧬 BİYOLOJİK MEKANİZMA</div>
+                        <div class="flex items-center justify-center gap-2 text-xs font-bold">
+                            <div class="p-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 animate-float-slow">E466</div>
+                            <span class="text-slate-400">➔</span>
+                            <div class="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 animate-pulse">Mukus İncelmesi</div>
+                            <span class="text-slate-400">➔</span>
+                            <div class="p-2.5 rounded-xl bg-sky-500/20 border border-sky-500/40 text-sky-300">NO ⬇️</div>
+                        </div>
+                        <div class="w-48 h-3 mx-auto rounded-full bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 w-4/5 animate-pulse"></div>
+                        </div>
+                        <p class="text-[11px] text-slate-400">Damar gevşemesini sağlayan Nitrik Oksit (NO) azalıyor!</p>
+                    </div>
+                `,
+                options: [
+                    'Bağırsak mukus tabakasını inceltir, kronik inflamasyonu tetikler ve damar gevşemesini sağlayan Nitrik Oksit (NO) üretimini azaltır.',
+                    'Vücuttaki potasyum miktarını aşırı yükselterek kalp hızını durdurur.',
+                    'Sadece ağız içinde tat reseptörlerini uyarır, sindirim sistemine hiç geçmez.',
+                    'Kanın pıhtılaşmasını tamamen engelleyerek tansiyonu aşırı düşürür.'
+                ],
+                correctIndex: 0,
+                explanation: 'Harika! Emülgatörler bağırsak yüzeyindeki koruyucu mukus tabakasını incelterek bakterilerin epitele temas etmesine, düşük düzeyli kronik inflamasyona ve Nitrik Oksit (NO) düşüşüne yol açar. Gevşeyemeyen damarlar sertleşir ve tansiyon yükselir.'
+            },
+            {
+                category: 'SORU 3 / 3 • TUZ HESABI & BİLİNÇLİ TÜKETİM',
+                question: '100 gramında 1.200 mg Sodyum bulunan bir salam ürününün beslenme bildirim tablosunda "Tuz" miktarı kaç gram olarak yazılmalıdır?',
+                animationHTML: `
+                    <div class="w-full text-center space-y-3">
+                        <div class="inline-block px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-[11px] font-extrabold">🧮 TGK FORMÜL SİMÜLATÖRÜ</div>
+                        <div class="p-4 rounded-2xl bg-slate-900 border border-sky-500/40 max-w-xs mx-auto">
+                            <div class="text-xs text-slate-400">Sodyum (1,2 g) × Sabit Katsayı (2,5)</div>
+                            <div class="text-2xl font-black text-emerald-400 mt-1 animate-bounce">= ? g Tuz</div>
+                        </div>
+                        <p class="text-[11px] text-slate-400">TGK Bölüm 10: Sodyum yerine Tuz bildirimi zorunludur.</p>
+                    </div>
+                `,
+                options: [
+                    '1,20 g Tuz',
+                    '2,40 g Tuz',
+                    '3,00 g Tuz',
+                    '4,80 g Tuz'
+                ],
+                correctIndex: 2,
+                explanation: 'Tebrikler! Türk Gıda Kodeksi Bölüm 10 uyarınca tuz miktarı, toplam sodyumun 2,5 ile çarpılmasıyla bulunur: 1,2 g Sodyum × 2,5 = 3,00 g Tuz.'
+            }
+        ];
+
+        let currentQIndex = 0;
+        let quizScore = 0;
+        let questionAnswered = false;
+
+        function renderQuestion() {
+            const q = QUIZ_QUESTIONS[currentQIndex];
+            questionAnswered = false;
+
+            document.getElementById('quiz-category-tag').textContent = q.category;
+            document.getElementById('quiz-score-badge').textContent = `Skor: ${quizScore} / ${QUIZ_QUESTIONS.length}`;
+            document.getElementById('quiz-question-text').textContent = q.question;
+            document.getElementById('quiz-animation-stage').innerHTML = q.animationHTML;
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `opt-btn-${idx}`;
+                btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition flex items-center gap-3.5 group active:scale-[0.99]';
+                btn.onclick = () => selectAnswer(idx);
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-slate-800 group-hover:bg-sky-500 group-hover:text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0 transition">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">${optText}</span>
+                `;
+                optionsEl.appendChild(btn);
+            });
+
+            // Üst ilerleme noktalarını güncelle
+            for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+                const dot = document.getElementById(`step-dot-${i}`);
+                if (i < currentQIndex) {
+                    dot.className = 'w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center';
+                } else if (i === currentQIndex) {
+                    dot.className = 'w-8 h-8 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-xs flex items-center justify-center ring-4 ring-sky-400/20';
+                } else {
+                    dot.className = 'w-8 h-8 rounded-xl bg-slate-800 text-slate-400 font-extrabold text-xs flex items-center justify-center';
+                }
+            }
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (questionAnswered) return;
+            questionAnswered = true;
+
+            const q = QUIZ_QUESTIONS[currentQIndex];
+            const isCorrect = selectedIdx === q.correctIndex;
+            const feedback = document.getElementById('quiz-feedback');
+            const nextBtn = document.getElementById('quiz-next-btn');
+
+            if (isCorrect) {
+                quizScore++;
+                document.getElementById('quiz-score-badge').textContent = `Skor: ${quizScore} / ${QUIZ_QUESTIONS.length}`;
+            }
+
+            // Şıkları renklendir
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+                if (idx === q.correctIndex) {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl bg-emerald-950/60 border-2 border-emerald-400 flex items-center gap-3.5';
+                    btn.querySelector('span:first-child').className = 'w-8 h-8 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl bg-rose-950/60 border-2 border-rose-500 flex items-center gap-3.5 animate-shake';
+                    btn.querySelector('span:first-child').className = 'w-8 h-8 rounded-xl bg-rose-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0';
+                } else {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl bg-slate-900/40 border border-slate-800 opacity-50 flex items-center gap-3.5';
+                }
+            });
+
+            // İlerleme çizgisi
+            if (currentQIndex < 2) {
+                document.getElementById(`step-line-${currentQIndex}`).style.width = '100%';
+            }
+
+            feedback.classList.remove('hidden');
+            feedback.className = `p-4 rounded-2xl border text-xs sm:text-sm leading-relaxed modal-pop ${
+                isCorrect ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200' : 'bg-rose-950/50 border-rose-500/40 text-rose-200'
+            }`;
+            feedback.innerHTML = `<strong>${isCorrect ? '✅ Harika!' : '❌ Dikkat!'}</strong> ${q.explanation}`;
+
+            nextBtn.textContent = currentQIndex === QUIZ_QUESTIONS.length - 1 ? '🏆 Sonuçları ve Sertifikayı Gör' : 'Sonraki Soruya Geç →';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQIndex++;
+            if (currentQIndex < QUIZ_QUESTIONS.length) {
+                renderQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-body').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score-text').textContent = `${quizScore} / ${QUIZ_QUESTIONS.length}`;
+
+            const dotLast = document.getElementById('step-dot-2');
+            dotLast.className = 'w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center';
+        }
+
+        function restartQuiz() {
+            currentQIndex = 0;
+            quizScore = 0;
+            document.getElementById('step-line-0').style.width = '0%';
+            document.getElementById('step-line-1').style.width = '0%';
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // ---------------------------------------------------------------------
+        // SAYFA YÜKLENDİĞİNDE BAŞLAT
+        // ---------------------------------------------------------------------
+        window.onload = () => {
+            resizeBg();
+            initBgDots();
+            animateBg();
+            window.addEventListener('resize', resizeBg);
+
+            renderCards('all');
+            renderQuestion();
+        };
+    </script>
+</body>
+</html>
